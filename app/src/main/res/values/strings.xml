@@ -229,6 +229,27 @@
 
 
 
+    <!-- Secure Tunnel -->
+    <string name="tunnel_activity_title">Secure Tunnel</string>
+    <string name="action_open_tunnel">Secure Tunnel</string>
+    <string name="tunnel_start">Start Tunnel</string>
+    <string name="tunnel_stop">Stop Tunnel</string>
+    <string name="tunnel_status_running">&#x1f7e2; Tunnel Active</string>
+    <string name="tunnel_status_stopped">&#x1f534; Tunnel Stopped</string>
+    <string name="tunnel_link_label">Secure Access Link:</string>
+    <string name="tunnel_link_placeholder">Start the tunnel to generate a secure link</string>
+    <string name="tunnel_copy_link">Copy Link</string>
+    <string name="tunnel_regenerate_token">Regenerate Token</string>
+    <string name="tunnel_link_copied">Secure link copied to clipboard</string>
+    <string name="tunnel_token_regenerated">Authentication token regenerated</string>
+    <string name="tunnel_error_no_network">No network connection available. Connect to Wi-Fi or enable data.</string>
+    <string name="tunnel_error_stop_first">Stop the tunnel before regenerating the token</string>
+    <string name="tunnel_client_connected">Client connected: %1$s</string>
+    <string name="tunnel_info_running">Tunnel is active. Share the secure link above to access this device remotely. The link includes an authentication token for security.</string>
+    <string name="tunnel_info_stopped">Start the tunnel to create a secure link for remote access to this device. An encrypted connection with a unique authentication token will be generated.</string>
+
+
+
     <!-- About Preference -->
     <string name="about_preference_title">About</string>
 

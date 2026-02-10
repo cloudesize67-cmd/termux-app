@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@android:color/background_dark">
+
+    <!-- Status Section -->
+    <TextView
+        android:id="@+id/tunnel_status_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/tunnel_status_stopped"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:padding="16dp" />
+
+    <!-- Secure Link Section -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/tunnel_link_label"
+        android:textSize="14sp"
+        android:layout_marginTop="16dp" />
+
+    <TextView
+        android:id="@+id/tunnel_link_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/tunnel_link_placeholder"
+        android:textSize="13sp"
+        android:textIsSelectable="true"
+        android:padding="12dp"
+        android:layout_marginTop="4dp"
+        android:background="#1a1a2e"
+        android:fontFamily="monospace" />
+
+    <!-- Copy Link Button -->
+    <Button
+        android:id="@+id/tunnel_copy_link_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/tunnel_copy_link"
+        android:layout_marginTop="8dp"
+        android:enabled="false" />
+
+    <!-- Start/Stop Toggle -->
+    <Button
+        android:id="@+id/tunnel_toggle_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/tunnel_start"
+        android:layout_marginTop="16dp" />
+
+    <!-- Regenerate Token Button -->
+    <Button
+        android:id="@+id/tunnel_regenerate_token_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/tunnel_regenerate_token"
+        android:layout_marginTop="8dp" />
+
+    <!-- Info Section -->
+    <TextView
+        android:id="@+id/tunnel_info_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/tunnel_info_stopped"
+        android:textSize="12sp"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.3" />
+
+</LinearLayout>
