@@ -4,8 +4,8 @@ import java.security.SecureRandom;
 import java.util.Locale;
 
 /**
- * Configuration for the secure tunnel server.
- * Holds port, authentication token, and TLS settings.
+ * Configuration for the tunnel server.
+ * Holds port and authentication token settings.
  */
 public class SecureTunnelConfig {
 
@@ -17,16 +17,14 @@ public class SecureTunnelConfig {
 
     private int mPort;
     private String mAuthToken;
-    private boolean mTlsEnabled;
 
     public SecureTunnelConfig() {
-        this(DEFAULT_PORT, generateToken(), true);
+        this(DEFAULT_PORT, generateToken());
     }
 
-    public SecureTunnelConfig(int port, String authToken, boolean tlsEnabled) {
+    public SecureTunnelConfig(int port, String authToken) {
         mPort = port;
         mAuthToken = authToken;
-        mTlsEnabled = tlsEnabled;
     }
 
     public int getPort() {
@@ -45,14 +43,6 @@ public class SecureTunnelConfig {
         mAuthToken = authToken;
     }
 
-    public boolean isTlsEnabled() {
-        return mTlsEnabled;
-    }
-
-    public void setTlsEnabled(boolean tlsEnabled) {
-        mTlsEnabled = tlsEnabled;
-    }
-
     /**
      * Regenerates the authentication token.
      */
@@ -61,14 +51,13 @@ public class SecureTunnelConfig {
     }
 
     /**
-     * Generate the secure access link URL.
+     * Generate the access link URL with authentication token.
      *
      * @param hostAddress the IP address or hostname of the device.
-     * @return the full secure link URL including the token.
+     * @return the full link URL including the token.
      */
     public String getSecureLink(String hostAddress) {
-        String scheme = mTlsEnabled ? "https" : "http";
-        return String.format(Locale.US, "%s://%s:%d/?token=%s", scheme, hostAddress, mPort, mAuthToken);
+        return String.format(Locale.US, "http://%s:%d/?token=%s", hostAddress, mPort, mAuthToken);
     }
 
     /**

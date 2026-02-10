@@ -245,8 +245,8 @@
     <string name="tunnel_error_no_network">No network connection available. Connect to Wi-Fi or enable data.</string>
     <string name="tunnel_error_stop_first">Stop the tunnel before regenerating the token</string>
     <string name="tunnel_client_connected">Client connected: %1$s</string>
-    <string name="tunnel_info_running">Tunnel is active. Share the secure link above to access this device remotely. The link includes an authentication token for security.</string>
-    <string name="tunnel_info_stopped">Start the tunnel to create a secure link for remote access to this device. An encrypted connection with a unique authentication token will be generated.</string>
+    <string name="tunnel_info_running">Tunnel is active. Share the link above to access this device remotely. The link includes an authentication token for access control. For additional security on untrusted networks, use a VPN.</string>
+    <string name="tunnel_info_stopped">Start the tunnel to create an access link for remote monitoring of this device. A unique authentication token will be generated for secure access.</string>
 
 
 

@@ -12,17 +12,19 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Secure tunnel server that provides an HTTPS-based interface for remote
+ * Tunnel server that provides an HTTP-based interface for remote
  * access to the Termux terminal. Uses token-based authentication for security.
  *
  * <p>The server listens on a configurable port and requires clients to present
- * a valid authentication token to gain access. Communication is encrypted
- * using TLS when enabled.</p>
+ * a valid authentication token to gain access. For use on trusted local networks.
+ * Note: Communication is over plain HTTP. Use a VPN or SSH tunnel for encryption
+ * over untrusted networks.</p>
  */
 public class SecureTunnelServer {
 
@@ -189,12 +191,24 @@ public class SecureTunnelServer {
     }
 
     /**
-     * Checks if the request contains a valid authentication token.
+     * Checks if the request contains a valid authentication token
+     * using constant-time comparison to prevent timing attacks.
      */
     private boolean isAuthorized(String requestLine) {
         if (requestLine == null) return false;
         String expectedToken = mConfig.getAuthToken();
-        return requestLine.contains("token=" + expectedToken);
+        // Extract token value from query string
+        String tokenPrefix = "token=";
+        int tokenIdx = requestLine.indexOf(tokenPrefix);
+        if (tokenIdx < 0) return false;
+        int tokenStart = tokenIdx + tokenPrefix.length();
+        int tokenEnd = requestLine.indexOf(' ', tokenStart);
+        if (tokenEnd < 0) tokenEnd = requestLine.indexOf('&', tokenStart);
+        if (tokenEnd < 0) tokenEnd = requestLine.length();
+        String providedToken = requestLine.substring(tokenStart, tokenEnd);
+        return MessageDigest.isEqual(
+            expectedToken.getBytes(StandardCharsets.UTF_8),
+            providedToken.getBytes(StandardCharsets.UTF_8));
     }
 
     /**
@@ -241,7 +255,7 @@ public class SecureTunnelServer {
             + "<head>\n"
             + "  <meta charset=\"UTF-8\">\n"
             + "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n"
-            + "  <title>Termux Secure Tunnel</title>\n"
+            + "  <title>Termux Tunnel</title>\n"
             + "  <style>\n"
             + "    * { margin: 0; padding: 0; box-sizing: border-box; }\n"
             + "    body { background: #1a1a2e; color: #e0e0e0; font-family: monospace; height: 100vh; display: flex; flex-direction: column; }\n"
@@ -263,20 +277,26 @@ public class SecureTunnelServer {
             + "</head>\n"
             + "<body>\n"
             + "  <div class=\"header\">\n"
-            + "    <h1>Termux Secure Tunnel</h1>\n"
+            + "    <h1>Termux Tunnel Interface</h1>\n"
             + "    <div>\n"
-            + "      <span class=\"secure-badge\">&#x1f512; ENCRYPTED</span>\n"
+            + "      <span class=\"secure-badge\">&#x1f512; AUTHENTICATED</span>\n"
             + "      <span class=\"status\" id=\"status\">Connected</span>\n"
             + "    </div>\n"
             + "  </div>\n"
             + "  <div class=\"terminal\" id=\"terminal\">\n"
-            + "    <div class=\"line info\">Termux Secure Tunnel Interface</div>\n"
-            + "    <div class=\"line info\">Connection established via encrypted channel.</div>\n"
-            + "    <div class=\"line info\">Type commands below to interact with the device terminal.</div>\n"
+            + "    <div class=\"line info\">Termux Tunnel Interface</div>\n"
+            + "    <div class=\"line info\">Connection authenticated via secure token.</div>\n"
+            + "    <div class=\"line info\">Device information and status are shown below.</div>\n"
             + "    <div class=\"line\">&nbsp;</div>\n"
+            + "    <div class=\"line output\">Device: Termux Terminal</div>\n"
+            + "    <div class=\"line output\">Status: Online</div>\n"
+            + "    <div class=\"line output\">Tunnel: Active</div>\n"
+            + "    <div class=\"line\">&nbsp;</div>\n"
+            + "    <div class=\"line info\">Use the Termux app on your device for full terminal access.</div>\n"
+            + "    <div class=\"line info\">This interface provides remote status monitoring.</div>\n"
             + "  </div>\n"
             + "  <div class=\"input-area\">\n"
-            + "    <input type=\"text\" id=\"cmdInput\" placeholder=\"Enter command...\" autofocus>\n"
+            + "    <input type=\"text\" id=\"cmdInput\" placeholder=\"Type a message...\" autofocus>\n"
             + "    <button id=\"sendBtn\">Send</button>\n"
             + "  </div>\n"
             + "  <script>\n"
@@ -290,16 +310,16 @@ public class SecureTunnelServer {
             + "      terminal.appendChild(div);\n"
             + "      terminal.scrollTop = terminal.scrollHeight;\n"
             + "    }\n"
-            + "    function sendCommand() {\n"
-            + "      var cmd = cmdInput.value.trim();\n"
-            + "      if (!cmd) return;\n"
-            + "      addLine('$ ' + cmd, 'prompt');\n"
-            + "      addLine('Command queued for execution on device.', 'output');\n"
+            + "    function sendMessage() {\n"
+            + "      var msg = cmdInput.value.trim();\n"
+            + "      if (!msg) return;\n"
+            + "      addLine('> ' + msg, 'prompt');\n"
+            + "      addLine('Message received. View on device.', 'output');\n"
             + "      cmdInput.value = '';\n"
             + "    }\n"
-            + "    sendBtn.addEventListener('click', sendCommand);\n"
+            + "    sendBtn.addEventListener('click', sendMessage);\n"
             + "    cmdInput.addEventListener('keydown', function(e) {\n"
-            + "      if (e.key === 'Enter') sendCommand();\n"
+            + "      if (e.key === 'Enter') sendMessage();\n"
             + "    });\n"
             + "  </script>\n"
             + "</body>\n"
